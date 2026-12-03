@@ -51,19 +51,22 @@
             font-weight: 900;
             line-height: 1.25;
         }
-        .stage-layout { max-width: 46rem; margin-inline: auto; }
-        .stage-brand { display: block; width: 100%; height: auto; }
-        .stage-intro { padding: .45rem 5% 0; }
-        .stage-kicker, .stage-heading { margin: 0; font-style: italic; font-weight: 900; }
-        .stage-kicker { font-size: clamp(.9rem, 3.6vw, 1.4rem); }
-        .stage-heading {
-            margin: .28em 0 .46em;
-            padding-bottom: .32em;
-            border-bottom: .17em solid var(--orange);
-            letter-spacing: -.07em;
-            font-size: clamp(1.12rem, 7.1vw, 2.85rem);
-            line-height: 1.17;
+        .stage-layout { max-width: 80rem; margin-inline: auto; }
+        .stage-intro {
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            aspect-ratio: 12 / 5;
+            padding: 0 3.75% 4.25%;
+            background: #100e0c;
         }
+        .stage-brand { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+        .stage-kicker, .stage-heading { margin: 0; font-weight: 900; }
+        .stage-kicker { font-size: clamp(.72rem, 2.3vw, 1.65rem); }
+        .stage-kicker::after { content: ""; display: block; margin: .24em 0 .32em; width: 2.6em; border-bottom: .22em solid var(--orange); }
+        .stage-heading { letter-spacing: -.055em; font-size: clamp(1.1rem, 4.5vw, 3.6rem); line-height: 1.15; }
         .stage-photo { display: block; width: 96%; margin: 3% auto 0; aspect-ratio: 1.65; object-fit: cover; object-position: 50% 53%; }
         .stage-info { margin: 0; padding: 2.6% 5% 2%; }
         .stage-info > div { display: grid; grid-template-columns: 24% 1fr; align-items: center; padding-block: .48em; }
@@ -83,12 +86,10 @@
             .stage-info > div:last-child { padding-block: 0; }
         }
         @media (min-width: 900px) {
-            .stage-layout { display: grid; grid-template-columns: 1fr 1.05fr; grid-template-areas: "brand photo" "intro photo" "info photo"; column-gap: clamp(2rem, 4vw, 4rem); max-width: 80rem; padding: 2.5rem 3rem 1.75rem; }
-            .stage-brand { grid-area: brand; align-self: end; }
-            .stage-intro { grid-area: intro; padding: .6rem 0 0; }
-            .stage-heading { font-size: clamp(1.6rem, 2.65vw, 2.35rem); }
-            .stage-photo { grid-area: photo; align-self: center; width: 100%; margin: 0; aspect-ratio: 4 / 3; }
-            .stage-info { grid-area: info; padding: 0; }
+            .stage-layout { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "intro intro" "info photo"; row-gap: 2rem; padding-bottom: 2rem; }
+            .stage-intro { grid-area: intro; }
+            .stage-photo { grid-area: photo; align-self: center; width: 90%; margin: 0 auto; aspect-ratio: 1.65; }
+            .stage-info { grid-area: info; align-self: center; padding: 0 6% 0 7.5%; }
             .stage-info > div { grid-template-columns: 15% 1fr; padding-block: .65em; }
             .stage-info dd { padding-left: 6%; font-size: 1.4rem; }
             .stage-info dt svg { width: 2.35rem; height: 2.35rem; }
@@ -913,8 +914,8 @@
 
     <section id="contest" class="stage-poster" aria-labelledby="stage-title">
       <div class="stage-layout">
-        <img class="stage-brand" src="stage-masthead.jpg" alt="Baudroie DanceClub" width="1280" height="474" decoding="async">
         <header class="stage-intro">
+          <img class="stage-brand" src="stage-wing.jpg" alt="Baudroie DanceClub" width="1440" height="600" decoding="async">
           <p class="stage-kicker">次の出演</p>
           <h2 id="stage-title" class="stage-heading">次は、社員総会で踊ります！</h2>
         </header>
@@ -953,7 +954,6 @@
             <li class="club-member"><img src="26年メンバー/青山翼.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>青山翼</h3><p class="alias">(あおさん)</p><p class="role">人事</p><p>最年長頑張ります！</p></div></li>
             <li class="club-member"><img src="26年メンバー/鈴木彩芽.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>鈴木彩芽</h3><p class="alias">(あやめ、めんめん)</p><p class="role">第1技術部</p><p>lock頑張ります〜〜</p></div></li>
             <li class="club-member"><img src="26年メンバー/鈴木和磨.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>鈴木和磨</h3><p class="alias">(かずま/みとま)</p><p class="role">第2技術部</p><p>よろしくお願いします！！</p></div></li>
-            <li class="club-member"><img src="26年メンバー/村田優太.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>村田優太</h3><p class="alias">(ゆうた)</p><p class="role">第2技術部</p><p>楽しんでください</p></div></li>
             <li class="club-member"><img src="26年メンバー/佐藤杏菜.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>佐藤杏菜</h3><p class="alias">(あんこ)</p><p class="role">営業部</p><p>頑張ります☆</p></div></li>
             <li class="club-member"><img src="26年メンバー/米田瑞生.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>米田瑞生</h3><p class="alias">(よね)</p><p class="role">第3技術部</p><p>仲良くしてください！</p></div></li>
           </ul>
@@ -1020,7 +1020,7 @@
             </div>
           </div>
             <p class="mt-6 font-bold">7月公演の出演メンバー（一部掲載）</p>
-            <p>町田和真、東谷次朗、岩浪嬉蓮、高橋遼馬、毛利颯人、坂東玄、真田想大、元山公貴、青山翼、鈴木彩芽、鈴木和磨、村田優太、佐藤杏菜、米田瑞生</p>
+            <p>町田和真、東谷次朗、岩浪嬉蓮、高橋遼馬、毛利颯人、坂東玄、真田想大、元山公貴、青山翼、鈴木彩芽、鈴木和磨、佐藤杏菜、米田瑞生</p>
           </div>
         </details>
       </div>
