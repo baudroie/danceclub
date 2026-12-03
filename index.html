@@ -61,7 +61,7 @@
             padding-bottom: .32em;
             border-bottom: .17em solid var(--orange);
             letter-spacing: -.07em;
-            font-size: clamp(1.12rem, 5.95vw, 2.55rem);
+            font-size: clamp(1.12rem, 7.1vw, 2.85rem);
             line-height: 1.17;
         }
         .stage-photo { display: block; width: 96%; margin: 3% auto 0; aspect-ratio: 1.65; object-fit: cover; object-position: 50% 53%; }
@@ -82,7 +82,7 @@
         .stage-invite h2 {
             margin: 0;
             font-weight: 900;
-            font-size: clamp(2.6rem, 12.4vw, 5.3rem);
+            font-size: clamp(2.6rem, 14.6vw, 6rem);
             line-height: 1.02;
             letter-spacing: -.075em;
             transform: skewX(-10deg) rotate(-3deg);
@@ -91,6 +91,13 @@
         .stage-book { display: grid; place-items: center; width: 86%; margin: .6em auto 0; padding: .28em .6em .42em; min-height: 48px; border-radius: .4em; background: #080808; color: var(--paper); font-size: clamp(1.35rem, 6.2vw, 2.7rem); font-weight: 900; }
         .stage-book:hover { background: #29221d; }
         .stage-invite .stage-book:focus-visible { outline-color: #080808; }
+        @media (max-width: 899px) {
+            .stage-info { padding-block: .4rem 0; }
+            .stage-info > div { padding-block: .2rem; }
+            .stage-info > div:last-child { padding-block: 0; }
+            .stage-invite h2 { -webkit-text-stroke: .018em currentColor; }
+            .stage-invite-inner { padding-top: clamp(2.2rem, 7.5vw, 3.5rem); }
+        }
         @media (min-width: 900px) {
             .stage-layout { display: grid; grid-template-columns: 1fr 1.05fr; grid-template-areas: "brand photo" "intro photo" "info photo"; column-gap: clamp(2rem, 4vw, 4rem); max-width: 80rem; padding: 2.5rem 3rem 1.75rem; }
             .stage-brand { grid-area: brand; align-self: end; }
@@ -999,7 +1006,7 @@
                 <div class="mb-6">
                     <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%E5%8B%95%E7%94%BB%E7%B4%A0%E6%9D%90%E3%81%AE%E3%82%B3%E3%83%94%E3%83%BC-1HEOSdvO2s0c8mJtJEz20mJTfIqxI4.png" 
                          alt="Baudroie Dance Club - リズムで ひとつになる 社内コミュニティ - 踊って、繋がる。" 
-                         class="mx-auto max-w-md h-auto">
+                         class="mx-auto w-full max-w-md h-auto">
                 </div>
             </div>
         </div>
