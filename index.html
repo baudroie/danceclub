@@ -77,26 +77,10 @@
         .stage-access svg { width: .7em; height: .7em; }
         .stage-access:hover { color: var(--orange); }
         .stage-poster a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
-        .stage-invite { background: var(--orange); color: #090909; clip-path: polygon(0 15%,100% 0,100% 100%,0 100%); }
-        .stage-invite-inner { max-width: 46rem; margin-inline: auto; padding: clamp(2.75rem, 9vw, 4.5rem) 6% 3%; text-align: center; }
-        .stage-invite h2 {
-            margin: 0;
-            font-weight: 900;
-            font-size: clamp(2.6rem, 14.6vw, 6rem);
-            line-height: 1.02;
-            letter-spacing: -.075em;
-            transform: skewX(-10deg) rotate(-3deg);
-        }
-        .stage-invite h2 span { display: block; }
-        .stage-book { display: grid; place-items: center; width: 86%; margin: .6em auto 0; padding: .28em .6em .42em; min-height: 48px; border-radius: .4em; background: #080808; color: var(--paper); font-size: clamp(1.35rem, 6.2vw, 2.7rem); font-weight: 900; }
-        .stage-book:hover { background: #29221d; }
-        .stage-invite .stage-book:focus-visible { outline-color: #080808; }
         @media (max-width: 899px) {
             .stage-info { padding-block: .4rem 0; }
             .stage-info > div { padding-block: .2rem; }
             .stage-info > div:last-child { padding-block: 0; }
-            .stage-invite h2 { -webkit-text-stroke: .018em currentColor; }
-            .stage-invite-inner { padding-top: clamp(2.2rem, 7.5vw, 3.5rem); }
         }
         @media (min-width: 900px) {
             .stage-layout { display: grid; grid-template-columns: 1fr 1.05fr; grid-template-areas: "brand photo" "intro photo" "info photo"; column-gap: clamp(2rem, 4vw, 4rem); max-width: 80rem; padding: 2.5rem 3rem 1.75rem; }
@@ -108,21 +92,64 @@
             .stage-info > div { grid-template-columns: 15% 1fr; padding-block: .65em; }
             .stage-info dd { padding-left: 6%; font-size: 1.4rem; }
             .stage-info dt svg { width: 2.35rem; height: 2.35rem; }
-            .stage-invite { clip-path: polygon(0 18%,100% 0,100% 100%,0 100%); }
-            .stage-invite-inner { display: flex; justify-content: space-between; align-items: center; max-width: 80rem; padding: 3.7rem 4rem 2.5rem; gap: 2rem; }
-            .stage-invite h2 { text-align: left; font-size: clamp(2.8rem, 4.6vw, 4.5rem); }
-            .stage-invite h2 span { display: inline; }
-            .stage-book { width: auto; min-width: 13rem; margin: 0; padding: .5em 1.4em; font-size: 1.7rem; }
         }
-        .club-members { padding: 2.5rem 0; }
-        .club-members h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; }
-        .club-roster { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; list-style: none; padding: 0; }
-        .club-member { display: flex; gap: .9rem; align-items: flex-start; }
-        .club-member img { width: 80px; height: 80px; object-fit: cover; object-position: center 24%; border-radius: .5rem; flex: none; }
-        .club-member h4 { font-size: 1.125rem; font-weight: 700; }
-        .club-member p { font-size: .875rem; }
-        .club-member .alias { color: #a94d00; }
-        .club-member .role { color: #58606b; }
+        .club-members {
+            padding: clamp(2rem, 5vw, 4.5rem) max(4%, calc((100% - 72rem) / 2));
+            background: #101010;
+            color: #fff7e6;
+        }
+        .club-members h2 {
+            margin: 0 0 .85em;
+            font-weight: 900;
+            font-size: clamp(1.35rem, 5.6vw, 2.8rem);
+            line-height: 1.25;
+        }
+        .club-roster {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(1.4rem, 4vw, 2.5rem) clamp(.55rem, 2vw, 1.6rem);
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+        .club-member img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; object-position: center 24%; }
+        .club-member h3 { margin: .45em 0 .2em; font-size: clamp(.85rem, 3.5vw, 1.35rem); line-height: 1.25; font-weight: 900; }
+        .club-member p { margin-top: .25em; font-size: clamp(.78rem, 2.9vw, .94rem); line-height: 1.55; overflow-wrap: anywhere; }
+        .club-member .alias { color: #ffac66; }
+        .club-member .role { color: #c9c5be; }
+        .crew-invite { background: #101010; }
+        .crew-invite-link {
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: space-between;
+            min-height: clamp(17.5rem, 81vw, 38rem);
+            padding: clamp(3.3rem, 12vw, 6rem) max(4%, calc((100% - 72rem) / 2)) clamp(1.25rem, 4vw, 3rem);
+            overflow: hidden;
+            clip-path: polygon(0 9%, 100% 0, 100% 100%, 0 100%);
+            background: #ff7900;
+            color: #090909;
+            text-decoration: none;
+        }
+        .crew-invite-link::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background: url("crew-freeze.jpg") center right / cover no-repeat;
+        }
+        .crew-invite h2 { margin: 0; font-size: clamp(2.8rem, 12.5vw, 6.3rem); font-weight: 900; line-height: 1.02; letter-spacing: -.075em; transform: skewX(-9deg); }
+        .crew-invite h2 span { display: block; }
+        .crew-invite-action { display: inline-grid; place-items: center; min-height: 48px; padding: .48em 1.25em .58em; border-radius: .3em; background: #0b0b0b; color: #fff7e6; font-weight: 900; font-size: clamp(1.25rem, 5.2vw, 2.1rem); }
+        .crew-invite-link:hover .crew-invite-action { background: #26221f; text-decoration: underline; }
+        .crew-invite-link:focus-visible .crew-invite-action { outline: 3px solid white; outline-offset: 3px; }
+        @media (min-width: 680px) {
+            .club-roster { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+            .crew-invite-link { min-height: clamp(23rem, 37vw, 34rem); padding-top: clamp(4rem, 6vw, 6rem); }
+            .crew-invite-link::before { left: 25%; background-size: contain; background-position: right bottom; mask-image: linear-gradient(90deg, transparent, #000 20%); }
+        }
         .club-archive { background: white; border-top: 1px solid #ddd; }
         .club-archive summary { padding: 1rem; cursor: pointer; font-weight: 700; }
         .club-archive summary span { display: inline-block; font-size: .9rem; margin-left: .5em; }
@@ -907,38 +934,39 @@
           </div>
         </dl>
       </div>
-      <div class="stage-invite">
-        <div class="stage-invite-inner">
-          <h2><span>さぁ、一緒に</span><span>踊ろう！</span></h2>
-          <a class="stage-book" href="#join">見学申し込み</a>
-        </div>
-      </div>
     </section>
 
-    <section class="bg-gray-50 pb-16" aria-labelledby="member-heading">
-      <div class="container mx-auto px-4 max-w-6xl">
-        <div id="members" class="club-members">
-          <h3 id="member-heading">ダンス部メンバー</h3>
-          <ul class="club-roster">
-            <li class="club-member"><img src="佐々木 帆南.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>佐々木 帆南</h4></div></li>
-            <li class="club-member"><img src="前田鈴菜.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>前田鈴菜</h4></div></li>
-            <li class="club-member"><img src="山本あかり.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>山本あかり</h4></div></li>
-            <li class="club-member"><img src="26年メンバー/町田和真.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>町田和真</h4><p class="alias">(まっち)</p><p class="role">第二技術部 副部長</p><p>新生ダンス部乞うご期待！</p></div></li>
-            <li class="club-member"><img src="26年メンバー/東谷次朗.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>東谷次朗</h4><p class="alias">(つぐ)</p><p class="role">事業統括本部</p><p>フィジカルで、プリミティブで、フェティッシュなやり方でいかせていただきます、押忍</p></div></li>
-            <li class="club-member"><img src="26年メンバー/岩浪嬉蓮.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>岩浪嬉蓮</h4><p class="alias">(きれん)</p><p class="role">第1技術部</p><p>惚れないでね。</p></div></li>
-            <li class="club-member"><img src="26年メンバー/高橋遼馬.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>高橋遼馬</h4><p class="alias">(りょうま/SEA)</p><p class="role">第2技術部</p><p>よろしくお願いします！！</p></div></li>
-            <li class="club-member"><img src="26年メンバー/毛利颯人.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>毛利颯人</h4><p class="alias">(はやと)</p><p class="role">第三技術部</p><p>よろしくお願いしますっ！</p></div></li>
-            <li class="club-member"><img src="26年メンバー/坂東玄.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>坂東玄</h4><p class="alias">(ゲン)</p><p class="role">第4技術部</p><p>盛り上げます！！</p></div></li>
-            <li class="club-member"><img src="26年メンバー/真田想大.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>真田想大</h4><p class="alias">(そーだい)</p><p class="role">第1技術部</p><p>みなさんの鳥肌が立つぐらいバチイケかましたります！Let&#x27;s goooo！！</p></div></li>
-            <li class="club-member"><img src="26年メンバー/元山公貴.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>元山公貴</h4><p class="alias">(ヤン、元やん)</p><p class="role">第4技術部</p><p>かまします！</p></div></li>
-            <li class="club-member"><img src="26年メンバー/青山翼.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>青山翼</h4><p class="alias">(あおさん)</p><p class="role">人事</p><p>最年長頑張ります！</p></div></li>
-            <li class="club-member"><img src="26年メンバー/鈴木彩芽.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>鈴木彩芽</h4><p class="alias">(あやめ、めんめん)</p><p class="role">第1技術部</p><p>lock頑張ります〜〜</p></div></li>
-            <li class="club-member"><img src="26年メンバー/鈴木和磨.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>鈴木和磨</h4><p class="alias">(かずま/みとま)</p><p class="role">第2技術部</p><p>よろしくお願いします！！</p></div></li>
-            <li class="club-member"><img src="26年メンバー/村田優太.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>村田優太</h4><p class="alias">(ゆうた)</p><p class="role">第2技術部</p><p>楽しんでください</p></div></li>
-            <li class="club-member"><img src="26年メンバー/佐藤杏菜.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>佐藤杏菜</h4><p class="alias">(あんこ)</p><p class="role">営業部</p><p>頑張ります☆</p></div></li>
-            <li class="club-member"><img src="26年メンバー/米田瑞生.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>米田瑞生</h4><p class="alias">(よね)</p><p class="role">第3技術部</p><p>仲良くしてください！</p></div></li>
+    <section id="members" class="club-members" aria-labelledby="member-heading">
+      <h2 id="member-heading">社員総会の出演メンバー</h2>
+      <ul class="club-roster">
+            <li class="club-member"><img src="佐々木 帆南.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>佐々木 帆南</h3></div></li>
+            <li class="club-member"><img src="前田鈴菜.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>前田鈴菜</h3></div></li>
+            <li class="club-member"><img src="山本あかり.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>山本あかり</h3></div></li>
+            <li class="club-member"><img src="26年メンバー/町田和真.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>町田和真</h3><p class="alias">(まっち)</p><p class="role">第二技術部 副部長</p><p>新生ダンス部乞うご期待！</p></div></li>
+            <li class="club-member"><img src="26年メンバー/東谷次朗.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>東谷次朗</h3><p class="alias">(つぐ)</p><p class="role">事業統括本部</p><p>フィジカルで、プリミティブで、フェティッシュなやり方でいかせていただきます、押忍</p></div></li>
+            <li class="club-member"><img src="26年メンバー/岩浪嬉蓮.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>岩浪嬉蓮</h3><p class="alias">(きれん)</p><p class="role">第1技術部</p><p>惚れないでね。</p></div></li>
+            <li class="club-member"><img src="26年メンバー/高橋遼馬.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>高橋遼馬</h3><p class="alias">(りょうま/SEA)</p><p class="role">第2技術部</p><p>よろしくお願いします！！</p></div></li>
+            <li class="club-member"><img src="26年メンバー/毛利颯人.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>毛利颯人</h3><p class="alias">(はやと)</p><p class="role">第三技術部</p><p>よろしくお願いしますっ！</p></div></li>
+            <li class="club-member"><img src="26年メンバー/坂東玄.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>坂東玄</h3><p class="alias">(ゲン)</p><p class="role">第4技術部</p><p>盛り上げます！！</p></div></li>
+            <li class="club-member"><img src="26年メンバー/真田想大.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>真田想大</h3><p class="alias">(そーだい)</p><p class="role">第1技術部</p><p>みなさんの鳥肌が立つぐらいバチイケかましたります！Let&#x27;s goooo！！</p></div></li>
+            <li class="club-member"><img src="26年メンバー/元山公貴.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>元山公貴</h3><p class="alias">(ヤン、元やん)</p><p class="role">第4技術部</p><p>かまします！</p></div></li>
+            <li class="club-member"><img src="26年メンバー/青山翼.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>青山翼</h3><p class="alias">(あおさん)</p><p class="role">人事</p><p>最年長頑張ります！</p></div></li>
+            <li class="club-member"><img src="26年メンバー/鈴木彩芽.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>鈴木彩芽</h3><p class="alias">(あやめ、めんめん)</p><p class="role">第1技術部</p><p>lock頑張ります〜〜</p></div></li>
+            <li class="club-member"><img src="26年メンバー/鈴木和磨.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>鈴木和磨</h3><p class="alias">(かずま/みとま)</p><p class="role">第2技術部</p><p>よろしくお願いします！！</p></div></li>
+            <li class="club-member"><img src="26年メンバー/村田優太.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>村田優太</h3><p class="alias">(ゆうた)</p><p class="role">第2技術部</p><p>楽しんでください</p></div></li>
+            <li class="club-member"><img src="26年メンバー/佐藤杏菜.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>佐藤杏菜</h3><p class="alias">(あんこ)</p><p class="role">営業部</p><p>頑張ります☆</p></div></li>
+            <li class="club-member"><img src="26年メンバー/米田瑞生.jpg" alt="" width="80" height="80" loading="lazy"><div><h3>米田瑞生</h3><p class="alias">(よね)</p><p class="role">第3技術部</p><p>仲良くしてください！</p></div></li>
           </ul>
-        </div>
+    </section>
+    <section class="crew-invite" aria-labelledby="crew-invite-heading">
+      <a id="visit-cta" class="crew-invite-link" href="#join" aria-labelledby="crew-invite-heading visit-action">
+        <h2 id="crew-invite-heading"><span>さぁ、一緒に</span><span>踊ろう！</span></h2>
+        <span id="visit-action" class="crew-invite-action">見学申し込み</span>
+      </a>
+    </section>
+
+    <section class="bg-gray-50 py-12" aria-label="過去の出演">
+      <div class="container mx-auto px-4 max-w-6xl">
         <details class="club-archive">
           <summary>前回の出演 <span>2026年7月25日 ｜ イケてる企業にはなぜダンス部があるのか？ vol.4</span></summary>
           <div class="p-6">
