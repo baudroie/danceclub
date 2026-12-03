@@ -38,6 +38,26 @@
             }
         }
     </script>
+    <style>
+        .club-news { display: flex; justify-content: center; align-items: center; gap: 1em; padding: 1rem; background: #fff6ed; color: #482610; font-weight: 700; }
+        .club-news span:first-child, .stage-label { color: #a94d00; font-size: .875rem; font-weight: 700; }
+        .club-news:hover { text-decoration: underline; }
+        .club-stage { padding: clamp(1.5rem, 5vw, 3.5rem); background: #fff6ed; border-left: 5px solid #ff7a00; border-radius: .5rem; }
+        .club-stage h2 { margin: .45em 0; font-size: clamp(1.55rem, 4vw, 2.75rem); line-height: 1.3; font-weight: 700; }
+        .club-stage p:last-child { line-height: 1.85; }
+        .club-members { padding: 2.5rem 0; }
+        .club-members h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; }
+        .club-roster { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; list-style: none; padding: 0; }
+        .club-member { display: flex; gap: .9rem; align-items: flex-start; }
+        .club-member img { width: 80px; height: 80px; object-fit: cover; object-position: center 24%; border-radius: .5rem; flex: none; }
+        .club-member h4 { font-size: 1.125rem; font-weight: 700; }
+        .club-member p { font-size: .875rem; }
+        .club-member .alias { color: #a94d00; }
+        .club-member .role { color: #58606b; }
+        .club-archive { background: white; border-top: 1px solid #ddd; }
+        .club-archive summary { padding: 1rem; cursor: pointer; font-weight: 700; }
+        .club-archive summary span { display: inline-block; font-size: .9rem; margin-left: .5em; }
+    </style>
 </head>
 
 <body class="font-noto text-gray-800">
@@ -159,6 +179,8 @@
             </a>
         </div>
     </section>
+
+    <a class="club-news" href="#contest"><span>次の出演</span> 社員総会で踊ります！ <span aria-hidden="true">↓</span></a>
 
     <!-- Mission/Vision Section -->
     <section class="py-20 bg-white">
@@ -486,8 +508,8 @@
                 </div>
                 
                 <div>
-                    <h3 class="font-inter font-bold text-2xl mb-6 text-baudroie-orange">次回イベントまで</h3>
-                    <div class="bg-baudroie-orange rounded-lg p-8 text-white text-center mb-6" x-data="countdown()">
+                    <h3 class="font-inter font-bold text-2xl mb-6 text-baudroie-orange">次回の練習予定</h3>
+                    <div class="bg-baudroie-orange rounded-lg p-8 text-white text-center mb-6" x-data="countdown()" style="display:none" x-show="targetDate">
                         <div class="grid grid-cols-4 gap-4 mb-4">
                             <div>
                                 <div class="text-3xl font-bold" x-text="days">00</div>
@@ -512,7 +534,7 @@
                     
                     <!-- 次回予定の詳細 -->
                     <div class="bg-gray-50 rounded-lg p-6" x-data="nextEventDetails()">
-                        <h4 class="font-bold text-lg mb-4 text-gray-900 flex items-center gap-2">
+                        <h4 class="font-bold text-lg mb-4 text-gray-900 flex items-center gap-2" x-show="eventLoaded">
                             <svg class="w-5 h-5 text-baudroie-orange flex-shrink-0" aria-hidden="true" focusable="false">
                                 <use href="#icon-calendar"></use>
                             </svg>
@@ -541,33 +563,7 @@
                         <div class="mt-4 pt-4 border-t border-gray-200" x-show="description">
                             <p class="text-sm text-gray-600" x-html="description"></p>
                         </div>
-                        <!-- フォールバック表示 -->
-                        <div x-show="!eventLoaded" class="space-y-3">
-                            <div class="flex items-center space-x-3">
-                                <svg class="w-5 h-5 text-baudroie-orange flex-shrink-0" aria-hidden="true" focusable="false">
-                                    <use href="#icon-pin"></use>
-                                </svg>
-                                <span class="text-gray-700">ガチラボ</span>
-                            </div>
-                            <div class="flex items-center space-x-3">
-                                <svg class="w-5 h-5 text-baudroie-orange flex-shrink-0" aria-hidden="true" focusable="false">
-                                    <use href="#icon-clock"></use>
-                                </svg>
-                                <span class="text-gray-700">18:00 - 20:00</span>
-                            </div>
-                            <div class="flex items-center space-x-3">
-                                <svg class="w-5 h-5 text-baudroie-orange flex-shrink-0" aria-hidden="true" focusable="false">
-                                    <use href="#icon-team"></use>
-                                </svg>
-                                <span class="text-gray-700">初心者歓迎・見学OK</span>
-                            </div>
-                            <div class="mt-4 pt-4 border-t border-gray-200">
-                                <p class="text-sm text-gray-600">
-                                    持ち物：動きやすい服装、タオル、飲み物<br>
-                                    更衣室利用可能
-                                </p>
-                            </div>
-                        </div>
+                        <p x-show="!eventLoaded">日程は練習カレンダーをご確認ください。</p>
                     </div>
                 </div>
             </div>
@@ -815,19 +811,42 @@
         </div>
     </section>
 
-    <!-- Contest Announcement Section -->
     <section id="contest" class="py-20 bg-gray-50">
       <div class="container mx-auto px-4 max-w-6xl">
-        <div class="text-center mb-12">
-          <h2 class="font-inter font-bold text-3xl md:text-4xl text-gray-900 leading-tight">イケてる企業にはなぜダンス部があるのか？ vol.4</h2>
-          <p class="text-baudroie-orange font-bold text-xl mt-4">イケてる企業にはなぜダンス部があるのか？ vol.4に出ます！</p>
+        <div class="club-stage">
+          <p class="stage-label">次の出演</p>
+          <h2>次は、社員総会で踊ります！</h2>
+          <p>7月の鵠沼海岸でのステージに続き、今度は社員総会に出演します。<br>当日はぜひ、手拍子で一緒に盛り上がってください！</p>
         </div>
-
-        <!-- 開催概要 -->
-        <div class="bg-white rounded-xl shadow-lg p-8 border mb-8">
-          <!-- タイトルを一番上に配置 -->
-          <h3 class="font-inter font-bold text-2xl text-baudroie-orange mb-8">開催概要</h3>
-          
+        <div id="members" class="club-members">
+          <h3>ダンス部メンバー</h3>
+          <ul class="club-roster">
+            <li class="club-member"><img src="佐々木 帆南.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>佐々木 帆南</h4></div></li>
+            <li class="club-member"><img src="前田鈴菜.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>前田鈴菜</h4></div></li>
+            <li class="club-member"><img src="山本あかり.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>山本あかり</h4></div></li>
+            <li class="club-member"><img src="26年メンバー/町田和真.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>町田和真</h4><p class="alias">(まっち)</p><p class="role">第二技術部 副部長</p><p>新生ダンス部乞うご期待！</p></div></li>
+            <li class="club-member"><img src="26年メンバー/東谷次朗.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>東谷次朗</h4><p class="alias">(つぐ)</p><p class="role">事業統括本部</p><p>フィジカルで、プリミティブで、フェティッシュなやり方でいかせていただきます、押忍</p></div></li>
+            <li class="club-member"><img src="26年メンバー/岩浪嬉蓮.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>岩浪嬉蓮</h4><p class="alias">(きれん)</p><p class="role">第1技術部</p><p>惚れないでね。</p></div></li>
+            <li class="club-member"><img src="26年メンバー/高橋遼馬.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>高橋遼馬</h4><p class="alias">(りょうま/SEA)</p><p class="role">第2技術部</p><p>よろしくお願いします！！</p></div></li>
+            <li class="club-member"><img src="26年メンバー/毛利颯人.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>毛利颯人</h4><p class="alias">(はやと)</p><p class="role">第三技術部</p><p>よろしくお願いしますっ！</p></div></li>
+            <li class="club-member"><img src="26年メンバー/坂東玄.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>坂東玄</h4><p class="alias">(ゲン)</p><p class="role">第4技術部</p><p>盛り上げます！！</p></div></li>
+            <li class="club-member"><img src="26年メンバー/片岡咲己.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>片岡咲己</h4><p class="alias">(さき)</p><p class="role">第1技術部</p><p>新卒１年目です！よろしくお願いします！！</p></div></li>
+            <li class="club-member"><img src="26年メンバー/岡村優々.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>岡村優々</h4><p class="alias">(ゆゆ)</p><p class="role">第1技術部</p><p>よろしくお願いします！</p></div></li>
+            <li class="club-member"><img src="26年メンバー/竹内心海.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>竹内心海</h4><p class="alias">(ここ)</p><p class="role">第2技術部</p><p>一緒に夏盛り上がりましょう🏖☀️</p></div></li>
+            <li class="club-member"><img src="26年メンバー/真田想大.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>真田想大</h4><p class="alias">(そーだい)</p><p class="role">第1技術部</p><p>みなさんの鳥肌が立つぐらいバチイケかましたります！Let&#x27;s goooo！！</p></div></li>
+            <li class="club-member"><img src="26年メンバー/菅田裕惟.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>菅田裕惟</h4><p class="alias">(ゆいぴー)</p><p class="role">第2技術部　BDC長</p><p>出だしからセクシー全開で始まるので、大きな声援お願いします☺☺</p></div></li>
+            <li class="club-member"><img src="26年メンバー/元山公貴.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>元山公貴</h4><p class="alias">(ヤン、元やん)</p><p class="role">第4技術部</p><p>かまします！</p></div></li>
+            <li class="club-member"><img src="26年メンバー/青山翼.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>青山翼</h4><p class="alias">(あおさん)</p><p class="role">人事</p><p>最年長頑張ります！</p></div></li>
+            <li class="club-member"><img src="26年メンバー/鈴木彩芽.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>鈴木彩芽</h4><p class="alias">(あやめ、めんめん)</p><p class="role">第1技術部</p><p>lock頑張ります〜〜</p></div></li>
+            <li class="club-member"><img src="26年メンバー/鈴木和磨.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>鈴木和磨</h4><p class="alias">(かずま/みとま)</p><p class="role">第2技術部</p><p>よろしくお願いします！！</p></div></li>
+            <li class="club-member"><img src="26年メンバー/村田優太.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>村田優太</h4><p class="alias">(ゆうた)</p><p class="role">第2技術部</p><p>楽しんでください</p></div></li>
+            <li class="club-member"><img src="26年メンバー/佐藤杏菜.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>佐藤杏菜</h4><p class="alias">(あんこ)</p><p class="role">営業部</p><p>頑張ります☆</p></div></li>
+            <li class="club-member"><img src="26年メンバー/米田瑞生.jpg" alt="" width="80" height="80" loading="lazy"><div><h4>米田瑞生</h4><p class="alias">(よね)</p><p class="role">第3技術部</p><p>仲良くしてください！</p></div></li>
+          </ul>
+        </div>
+        <details class="club-archive">
+          <summary>前回の出演 <span>2026年7月25日 ｜ イケてる企業にはなぜダンス部があるのか？ vol.4</span></summary>
+          <div class="p-6">
           <!-- 日程・会場・時間 -->
           <div class="space-y-6 lg:space-y-8 mb-8">
             <div>
@@ -877,63 +896,10 @@
               </iframe>
             </div>
           </div>
-        </div>
-
-        <!-- 出場メンバー紹介（18名想定／Alpineで差し替えやすく） -->
-        <div
-          class="bg-white rounded-xl shadow-lg p-8 border"
-                      x-data='{
-              planned: 18,          // 出場予定人数
-              members: [
-                { name: "町田和真", nickname: "まっち", role: "第二技術部 副部長", bio: "新生ダンス部乞うご期待！", img: "26年メンバー/町田和真.jpg" },
-                { name: "東谷次朗", nickname: "つぐ", role: "事業統括本部", bio: "フィジカルで、プリミティブで、フェティッシュなやり方でいかせていただきます、押忍", img: "26年メンバー/東谷次朗.jpg" },
-                { name: "岩浪嬉蓮", nickname: "きれん", role: "第1技術部", bio: "惚れないでね。", img: "26年メンバー/岩浪嬉蓮.jpg" },
-                { name: "高橋遼馬", nickname: "りょうま/SEA", role: "第2技術部", bio: "よろしくお願いします！！", img: "26年メンバー/高橋遼馬.jpg" },
-                { name: "毛利颯人", nickname: "はやと", role: "第三技術部", bio: "よろしくお願いしますっ！", img: "26年メンバー/毛利颯人.jpg" },
-                { name: "坂東玄", nickname: "ゲン", role: "第4技術部", bio: "盛り上げます！！", img: "26年メンバー/坂東玄.jpg" },
-                { name: "片岡咲己", nickname: "さき", role: "第1技術部", bio: "新卒１年目です！よろしくお願いします！！", img: "26年メンバー/片岡咲己.jpg" },
-                { name: "岡村優々", nickname: "ゆゆ", role: "第1技術部", bio: "よろしくお願いします！", img: "26年メンバー/岡村優々.jpg" },
-                { name: "竹内心海", nickname: "ここ", role: "第2技術部", bio: "一緒に夏盛り上がりましょう🏖☀️", img: "26年メンバー/竹内心海.jpg" },
-                { name: "真田想大", nickname: "そーだい", role: "第1技術部", bio: "みなさんの鳥肌が立つぐらいバチイケかましたります！Let&#39;s goooo！！", img: "26年メンバー/真田想大.jpg" },
-                { name: "菅田裕惟", nickname: "ゆいぴー", role: "第2技術部　BDC長", bio: "出だしからセクシー全開で始まるので、大きな声援お願いします☺☺", img: "26年メンバー/菅田裕惟.jpg" },
-                { name: "元山公貴", nickname: "ヤン、元やん", role: "第4技術部", bio: "かまします！", img: "26年メンバー/元山公貴.jpg" },
-                { name: "青山翼", nickname: "あおさん", role: "人事", bio: "最年長頑張ります！", img: "26年メンバー/青山翼.jpg" },
-                { name: "鈴木彩芽", nickname: "あやめ、めんめん", role: "第1技術部", bio: "lock頑張ります〜〜", img: "26年メンバー/鈴木彩芽.jpg" },
-                { name: "鈴木和磨", nickname: "かずま/みとま", role: "第2技術部", bio: "よろしくお願いします！！", img: "26年メンバー/鈴木和磨.jpg" },
-                { name: "村田優太", nickname: "ゆうた", role: "第2技術部", bio: "楽しんでください", img: "26年メンバー/村田優太.jpg" },
-                { name: "佐藤杏菜", nickname: "あんこ", role: "営業部", bio: "頑張ります☆", img: "26年メンバー/佐藤杏菜.jpg" },
-                { name: "米田瑞生", nickname: "よね", role: "第3技術部", bio: "仲良くしてください！", img: "26年メンバー/米田瑞生.jpg" }
-              ],
-              get displayMembers () {
-                return this.members;
-              }
-            }'
-        >
-          <div class="flex items-end justify-between mb-4">
-            <h3 class="font-inter font-bold text-2xl text-baudroie-orange">
-              Baudroie Dance Club 出場メンバー
-            </h3>
+            <p class="mt-6 font-bold">7月公演の出演メンバー</p>
+            <p>町田和真、東谷次朗、岩浪嬉蓮、高橋遼馬、毛利颯人、坂東玄、片岡咲己、岡村優々、竹内心海、真田想大、菅田裕惟、元山公貴、青山翼、鈴木彩芽、鈴木和磨、村田優太、佐藤杏菜、米田瑞生</p>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            <template x-for="(m, i) in displayMembers" :key="m.name + i">
-                              <div
-                  class="flex items-start space-x-4"
-                >
-                <img :src="m.img" :alt="(m.name || 'メンバー') + 'の写真'"
-                     class="w-20 h-20 rounded-lg object-cover flex-shrink-0" />
-                <div>
-                  <p class="font-bold text-lg" x-text="m.name || 'メンバー名'"></p>
-                  <p class="text-sm text-baudroie-orange font-medium" x-show="m.nickname" x-text="'(' + m.nickname + ')'"></p>
-                  <p class="text-sm text-gray-500" x-show="m.role" x-text="m.role"></p>
-                  <p class="mt-1 text-gray-700 text-sm leading-relaxed" x-text="m.bio"></p>
-                </div>
-              </div>
-            </template>
-          </div>
-
-          
-        </div>
+        </details>
       </div>
     </section>
 
@@ -1046,6 +1012,7 @@
 
         // Google Calendar APIからイベント情報を取得
         async function fetchCalendarEvents() {
+            if (API_KEY === 'YOUR_API_KEY') return null;
             try {
                 const now = new Date().toISOString();
                 const response = await fetch(
@@ -1115,6 +1082,7 @@
         // Countdown Timer
         function countdown() {
             return {
+                targetDate: null,
                 days: '00',
                 hours: '00',
                 minutes: '00',
@@ -1124,7 +1092,7 @@
                 
                 async init() {
                     await this.findNextEvent();
-                    setInterval(() => this.updateCountdown(), 1000);
+                    if (this.targetDate) setInterval(() => this.updateCountdown(), 1000);
                 },
                 
                 async findNextEvent() {
@@ -1138,7 +1106,7 @@
                         // APIから取得したイベントを使用
                         for (let event of calendarEvents) {
                             const eventDate = new Date(event.start.dateTime || event.start.date);
-                            if (eventDate > now) {
+                            if (eventDate > now && /練習|レッスン/.test(event.summary || '')) {
                                 nextEvent = {
                                     title: event.summary || 'ダンス練習',
                                     date: eventDate,
@@ -1169,7 +1137,7 @@
                         this.eventDate = nextEvent.dateString;
                     } else {
                         // 次回イベントが見つからない場合のデフォルト
-                        this.targetDate = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000); // 1週間後
+                        this.targetDate = null;
                         this.eventTitle = '次回練習まで';
                         this.eventDate = 'スケジュール確認中';
                     }
@@ -1218,7 +1186,7 @@
                         // 次回のイベントを見つける
                         for (let event of calendarEvents) {
                             const eventDate = new Date(event.start.dateTime || event.start.date);
-                            if (eventDate > now) {
+                            if (eventDate > now && /練習|レッスン/.test(event.summary || '')) {
                                 const details = parseEventDetails(event);
                                 this.eventTitle = details.title;
                                 this.location = details.location;
